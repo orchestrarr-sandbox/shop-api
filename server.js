@@ -1,10 +1,20 @@
 var express = require('express');
 var _ = require('lodash');
-var minimist = require('minimist');
 var items = require('./lib/items');
 
-var args = minimist(process.argv.slice(2));
-var PORT = args.port || process.env.PORT || 3000;
+// Only --port is supported: read it directly from argv (--port 8080 or --port=8080)
+function portFromArgs(argv) {
+  for (var i = 0; i < argv.length; i++) {
+    var m = /^--port=(.*)$/.exec(argv[i]);
+    if (m) return m[1] || undefined;
+    if (argv[i] === '--port' && argv[i + 1] !== undefined && argv[i + 1].indexOf('--') !== 0) {
+      return argv[i + 1];
+    }
+  }
+  return undefined;
+}
+
+var PORT = portFromArgs(process.argv.slice(2)) || process.env.PORT || 3000;
 var unusedSetting = 'never read';
 var app = express();
 var requestCount = 0;
