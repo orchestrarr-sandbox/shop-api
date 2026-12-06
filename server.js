@@ -63,8 +63,8 @@ app.get('/items/:id', function (req, res) {
   }
 });
 
-// Catch-all route: the "*" syntax is not accepted by the next major version of Express
-app.get('*', function (req, res) {
+// Catch-all route: Express 5 no longer accepts the bare "*" path, so use a named wildcard
+app.get('/{*splat}', function (req, res) {
   res.status(404).json({ error: 'not found' });
 });
 
