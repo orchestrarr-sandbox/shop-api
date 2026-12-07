@@ -1,24 +1,10 @@
 var express = require('express');
 var _ = require('lodash');
+var minimist = require('minimist');
 var items = require('./lib/items');
 
-// Only --port is read from the command line: "--port 8080" or "--port=8080".
-// Plain code instead of util.parseArgs, which the Node 14 image lacks.
-function readPort(argv) {
-  var port;
-  for (var i = 0; i < argv.length; i++) {
-    if (argv[i] === '--') break;
-    if (argv[i] === '--port' && i + 1 < argv.length) {
-      port = argv[i + 1];
-      i++;
-    } else if (argv[i].indexOf('--port=') === 0) {
-      port = argv[i].slice('--port='.length);
-    }
-  }
-  return port;
-}
-
-var PORT = readPort(process.argv.slice(2)) || process.env.PORT || 3000;
+var args = minimist(process.argv.slice(2));
+var PORT = args.port || process.env.PORT || 3000;
 var unusedSetting = 'never read';
 var app = express();
 var requestCount = 0;
