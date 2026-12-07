@@ -54,6 +54,13 @@ app.get('/items/cheap', function (req, res) {
   res.json(_.sortBy(result, 'price'));
 });
 
+// The price of an item with a discount taken off it, for the checkout
+app.get('/items/:id/price', function (req, res) {
+  var item = items.find(Number(req.params.id));
+  if (!item) return res.status(404).json({ error: 'not found' });
+  res.json({ price: items.discounted(item.price, Number(req.query.discount || 0)) });
+});
+
 app.get('/items/:id', function (req, res) {
   var item = items.find(req.params.id);
   if (item == null) {
