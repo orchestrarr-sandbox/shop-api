@@ -1,9 +1,14 @@
 var express = require('express');
 var _ = require('lodash');
-var parseArgs = require('./lib/args');
+const { parseArgs } = require('util');
 var items = require('./lib/items');
 
-var args = parseArgs(process.argv.slice(2));
+const { values: args } = parseArgs({
+  args: process.argv.slice(2),
+  options: { port: { type: 'string' } },
+  strict: false,
+  allowPositionals: true
+});
 var PORT = args.port || process.env.PORT || 3000;
 var unusedSetting = 'never read';
 var app = express();
