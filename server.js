@@ -1,14 +1,9 @@
 var express = require('express');
 var _ = require('lodash');
-const { parseArgs } = require('util');
+var minimist = require('minimist');
 var items = require('./lib/items');
 
-const { values: args } = parseArgs({
-  args: process.argv.slice(2),
-  options: { port: { type: 'string' } },
-  strict: false,
-  allowPositionals: true
-});
+var args = minimist(process.argv.slice(2));
 var PORT = args.port || process.env.PORT || 3000;
 var unusedSetting = 'never read';
 var app = express();

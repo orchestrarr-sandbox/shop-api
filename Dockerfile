@@ -1,5 +1,5 @@
-# Node 18 or later is needed for util.parseArgs
-FROM node:18-alpine
+# End-of-life base image, on purpose
+FROM node:14-alpine
 WORKDIR /app
 COPY . .
 RUN npm install
