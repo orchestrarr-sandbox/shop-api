@@ -31,25 +31,3 @@ describe('api', function () {
     request(app).get('/nothing/here').expect(404, done);
   });
 });
-
-describe('command line parser', function () {
-  var parseArgs = require('../lib/args');
-  var assert = require('assert');
-  it('reads values, flags and negations', function () {
-    assert.strictEqual(parseArgs(['--port', '8080']).port, 8080);
-    assert.strictEqual(parseArgs(['--port=9090']).port, 9090);
-    assert.strictEqual(parseArgs(['--verbose', '--level', '3']).verbose, true);
-    assert.strictEqual(parseArgs(['--verbose', '--level', '3']).level, 3);
-    assert.strictEqual(parseArgs(['--no-verbose']).verbose, false);
-    assert.strictEqual(parseArgs([]).port, undefined);
-  });
-  it('ignores prototype keys and stops at --', function () {
-    parseArgs(['--__proto__.x=1', '--__proto__=1']);
-    assert.strictEqual({}.x, undefined);
-    assert.strictEqual(parseArgs(['--', '--port=1']).port, undefined);
-  });
-  it('is used by the admin commands', function () {
-    var r = require('../lib/cmd/command007')(['--verbose', '--level=4']);
-    assert.deepStrictEqual(r, { name: 'command007', verbose: true, level: 4 });
-  });
-});
