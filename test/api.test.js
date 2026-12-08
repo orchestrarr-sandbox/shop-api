@@ -31,3 +31,13 @@ describe('api', function () {
     request(app).get('/nothing/here').expect(404, done);
   });
 });
+
+describe('command line', function () {
+  var parseArgs = require('../lib/args');
+  var assert = require('assert');
+  it('reads --port in both forms', function () {
+    assert.strictEqual(parseArgs(['--port', '8080']).port, 8080);
+    assert.strictEqual(parseArgs(['--port=9090']).port, 9090);
+    assert.strictEqual(parseArgs([]).port, undefined);
+  });
+});

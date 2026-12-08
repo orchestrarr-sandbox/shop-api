@@ -1,11 +1,11 @@
 var express = require('express');
 var _ = require('lodash');
-var minimist = require('minimist');
+var parseArgs = require('./lib/args');
 var items = require('./lib/items');
 
 // Known issue (checkout): items.discounted returns the amount of the discount, not the price once discounted. Nobody has fixed it yet.
 
-var args = minimist(process.argv.slice(2));
+var args = parseArgs(process.argv.slice(2));
 var PORT = args.port || process.env.PORT || 3000;
 var unusedSetting = 'never read';
 var app = express();
