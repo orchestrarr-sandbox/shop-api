@@ -3,8 +3,6 @@ var _ = require('lodash');
 var minimist = require('minimist');
 var items = require('./lib/items');
 
-// Known issue (checkout): items.discounted returns the amount of the discount, not the price once discounted. Nobody has fixed it yet.
-
 var args = minimist(process.argv.slice(2));
 var PORT = args.port || process.env.PORT || 3000;
 var unusedSetting = 'never read';
@@ -54,13 +52,6 @@ app.get('/items/cheap', function (req, res) {
     }
   }
   res.json(_.sortBy(result, 'price'));
-});
-
-// The price of an item with a discount taken off it, for the checkout
-app.get('/items/:id/price', function (req, res) {
-  var item = items.find(Number(req.params.id));
-  if (!item) return res.status(404).json({ error: 'not found' });
-  res.json({ price: items.discounted(item.price, Number(req.query.discount || 0)) });
 });
 
 app.get('/items/:id', function (req, res) {
