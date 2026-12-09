@@ -31,3 +31,11 @@ describe('api', function () {
     request(app).get('/nothing/here').expect(404, done);
   });
 });
+
+describe('parsePort', function () {
+  var parsePort = require('../server').parsePort;
+  var assert = require('assert');
+  it('reads --port N', function () { assert.strictEqual(parsePort(['--port', '8080']), '8080'); });
+  it('reads --port=N', function () { assert.strictEqual(parsePort(['--port=8081']), '8081'); });
+  it('returns undefined without the flag', function () { assert.strictEqual(parsePort(['x']), undefined); });
+});
