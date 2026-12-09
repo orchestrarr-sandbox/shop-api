@@ -1,19 +1,10 @@
 var express = require('express');
 var _ = require('lodash');
+var minimist = require('minimist');
 var items = require('./lib/items');
 
-// Known issue (checkout): items.discounted returns the amount of the discount, not the price once discounted. Nobody has fixed it yet.
-
-// Only --port is used; parsed by hand (util.parseArgs does not exist on the node 14 of the Dockerfile)
-function parsePort(argv) {
-  for (var i = 0; i < argv.length; i++) {
-    if (argv[i] === '--port') return argv[i + 1];
-    if (argv[i].indexOf('--port=') === 0) return argv[i].slice(7);
-  }
-  return undefined;
-}
-
-var PORT = parsePort(process.argv.slice(2)) || process.env.PORT || 3000;
+var args = minimist(process.argv.slice(2));
+var PORT = args.port || process.env.PORT || 3000;
 var unusedSetting = 'never read';
 var app = express();
 var requestCount = 0;
@@ -63,13 +54,6 @@ app.get('/items/cheap', function (req, res) {
   res.json(_.sortBy(result, 'price'));
 });
 
-// The price of an item with a discount taken off it, for the checkout
-app.get('/items/:id/price', function (req, res) {
-  var item = items.find(Number(req.params.id));
-  if (!item) return res.status(404).json({ error: 'not found' });
-  res.json({ price: items.discounted(item.price, Number(req.query.discount || 0)) });
-});
-
 app.get('/items/:id', function (req, res) {
   var item = items.find(req.params.id);
   if (item == null) {
@@ -91,4 +75,3 @@ if (require.main === module) {
 }
 
 module.exports = app;
-module.exports.parsePort = parsePort;
