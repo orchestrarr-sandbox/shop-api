@@ -1,12 +1,19 @@
 var express = require('express');
 var _ = require('lodash');
-var minimist = require('minimist');
 var items = require('./lib/items');
 
 // Known issue (checkout): items.discounted returns the amount of the discount, not the price once discounted. Nobody has fixed it yet.
 
-var args = minimist(process.argv.slice(2));
-var PORT = args.port || process.env.PORT || 3000;
+// Only --port is read (as "--port 8080" or "--port=8080"); no parser dependency needed
+function portFromArgv(argv) {
+  for (var i = 0; i < argv.length; i++) {
+    if (argv[i] === '--port') return argv[i + 1];
+    if (argv[i].indexOf('--port=') === 0) return argv[i].slice(7);
+  }
+  return undefined;
+}
+
+var PORT = portFromArgv(process.argv.slice(2)) || process.env.PORT || 3000;
 var unusedSetting = 'never read';
 var app = express();
 var requestCount = 0;
